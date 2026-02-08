@@ -1,3 +1,5 @@
+"""Utility functions and core execution logic for Brainfuck interpreter."""
+
 import sys
 from typing import Dict, List, Tuple
 
@@ -11,16 +13,24 @@ from src.exceptions import (
 
 
 def clean(code: str) -> str:
+    """Remove all non-Brainfuck characters from source code."""
+
     return "".join(filter(lambda x: x in {",", ".", "+", "-", "[", "]", ">", "<"}, code))
 
 
 class BrainfuckUtils:
-    def __init__(self, cell_size: int = 255, wrap_around: bool = True):
+    """Provides helper methods to execute Brainfuck commands safely."""
+
+    def __init__(self, cell_size: int = 255, wrap_around: bool = True) -> None:
+        """Initialize memory cell size and wrap-around behavior."""
+
         self.cell_size = cell_size
         self.wrap_around = wrap_around
 
     def match_brackets(self, program: str) -> Dict[int, int]:
-        stack = []
+        """Match opening and closing brackets and return their positions."""
+
+        stack: List[int] = []
         brackets: Dict[int, int] = {}
 
         for i, cmd in enumerate(program):
@@ -46,6 +56,9 @@ class BrainfuckUtils:
         ptr: int,
         brackets: Dict[int, int]
     ) -> Tuple[List[int], int, int]:
+
+        """Execute a single Brainfuck command and return updated state."""
+
         if cmd == '+':
             if self.wrap_around:
                 cells[cellptr] = (cells[cellptr] + 1) % (self.cell_size + 1)
@@ -96,4 +109,3 @@ class BrainfuckUtils:
                 ptr = brackets[ptr]
 
         return cells, cellptr, ptr
-

@@ -1,10 +1,17 @@
+"""Main entry point for the Brainfuck interpreter CLI."""
+
 import argparse
 import sys
+from tkinter import BooleanVar
+
 from src.interpreter import BrainfuckInterpreter
 from src.macros_parser import preprocess_macros
 from src.utils import clean
+from src.exceptions import MacroExpansionError, BrainfuckError
 
-def parse_args() :
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments for the Brainfuck interpreter."""
+
     parser = argparse.ArgumentParser(description="Interpret a Brainfuck program")
 
     parser.add_argument(
@@ -25,11 +32,13 @@ def parse_args() :
     )
     return parser.parse_args()
 
-def main():
-    args = parse_args()
+def main() -> None:
+    """Run the Brainfuck interpreter with command-line or stdin input."""
 
-    CELL_SIZE = (2 ** args.cell_size) - 1
-    WRAP_CELLS = not args.no_wrap
+    args: argparse.Namespace = parse_args()
+
+    cell_size: int = (2 ** args.cell_size) - 1
+    wrap_cells: bool = not args.no_wrap
 
     if args.file:
         try:
@@ -44,15 +53,15 @@ def main():
 
     try:
         code = preprocess_macros(code)
-    except Exception as e:
+    except (MacroExpansionError, ValueError) as e:
         print(f"Macro error: {e}", file=sys.stderr)
         sys.exit(1)
 
     code = clean(code)
     try:
-        interp = BrainfuckInterpreter(code,CELL_SIZE,WRAP_CELLS)
+        interp = BrainfuckInterpreter(code,cell_size,wrap_cells)
         interp.run()
-    except Exception as e:
+    except BrainfuckError as e:
         print(f"Runtime error: {e}", file=sys.stderr)
         sys.exit(1)
 

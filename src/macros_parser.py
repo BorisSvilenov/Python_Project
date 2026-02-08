@@ -1,9 +1,11 @@
-import re
+"""Preprocessor for handling Brainfuck macros."""
 from typing import Dict, List
 from src.exceptions import MacroExpansionError
 from src.utils import clean
 
 def preprocess_macros(code: str, max_expansions: int = 100) -> str:
+    """Expand macros in the Brainfuck source code and return processed code."""
+
     macros: Dict[str, str] = {}
     lines = code.splitlines(keepends=True)
     output: List[str] = []
@@ -61,6 +63,3 @@ def preprocess_macros(code: str, max_expansions: int = 100) -> str:
 
 
     return text
-
-
-
