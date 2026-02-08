@@ -2,6 +2,7 @@ import sys
 import unittest
 from io import StringIO
 from src.utils import BrainfuckUtils
+from src.utils import clean
 from src.exceptions import (
     MemoryOverflowError,
     MemoryUnderflowError,
