@@ -1,0 +1,5 @@
+#define 10PLUS ++++++++++
+#define 5PLUS +++++
+#define DOT .
+
+10PLUS 10PLUS 10PLUS 10PLUS 10PLUS 10PLUS 5PLUS DOT
